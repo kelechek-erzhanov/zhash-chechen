@@ -438,6 +438,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 /* ========= НАСТРОЙКИ: заполните своими данными ========= */
 const CONFIG = {
 email: "erzhanovkelechek@gmail.com",   // почта, куда приходят заявки
+formKey: "d0d23399-1c12-40f9-8860-44fed77a845b", // ключ Web3Forms (заявки на почту)
 whatsapp: "996501205025",          // номер WhatsApp без + и пробелов
 phoneShown: "+996 501 205 025",    // как номер показывается на сайте
 teacherName: "Келечек Эржанов",          // ваше имя для блока «Кто ведёт курс»
@@ -642,16 +643,17 @@ const wa = `Здравствуйте! Заявка на курс «Жаш чеч
 
 let ok = false;
 try {
-const r = await fetch(`https://formsubmit.co/ajax/${CONFIG.email}`, {
+const r = await fetch("https://api.web3forms.com/submit", {
 method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"},
 body: JSON.stringify({
-_subject:`Заявка «Жаш чечен»: ${d.child}, ${d.age} лет`, _template:"box", _captcha:"false",
+access_key: CONFIG.formKey,
+subject:`Заявка «Жаш чечен»: ${d.child}, ${d.age} лет`, from_name:"Сайт Жаш чечен",
 "Родитель":d.parent, "Телефон":d.phone, "Ребёнок":d.child, "Возраст":d.age,
 "Село / район":d.place||"-", "Комментарий":d.note||"-", "Язык сайта":lang(),
 "Результаты теста":quizText()
 })
 });
-const j = await r.json(); console.log("FormSubmit:", j); ok = r.ok && (String(j.success) === "true" || /activat/i.test(j.message||""));
+const j = await r.json(); console.log("Web3Forms:", j); ok = r.ok && j.success === true;
 } catch(_) { ok = false; }
 
 $("waBtn").href = waLink(wa);
