@@ -35,11 +35,13 @@ section{padding:84px 0}
 .b-red{background:var(--red);color:#fff;box-shadow:0 6px 0 var(--red2)}
 .b-ghost{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 html[lang=ru] [data-l=ky],html[lang=ky] [data-l=ru]{display:none!important}
+html.no-ky .lang{display:none!important}
+@media(max-width:900px){html.no-ky nav .btn{margin-left:auto}}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
 </style>
-<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('zc-intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('zc-intro','1')}catch(e){}try{var L=localStorage.getItem('zc-lang');if(L)document.documentElement.lang=L}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{if(sessionStorage.getItem('zc-intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('zc-intro','1')}catch(e){}/* Кыргызская версия временно скрыта. Чтобы включить: SHOW_KY=true */var SHOW_KY=false;if(SHOW_KY){try{var L=localStorage.getItem('zc-lang');if(L)document.documentElement.lang=L}catch(e){}}else{document.documentElement.lang='ru';document.documentElement.classList.add('no-ky')}</script>
 </head>
 <body>
 <style>
@@ -88,7 +90,7 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:66px}
 html[lang=ru] .lang [data-set=ru],html[lang=ky] .lang [data-set=ky]{background:var(--red);color:#fff}
 nav .btn{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 var(--red2)}
 @media(max-width:900px){.links{display:none}.lang{margin-left:auto}}
-@media(max-width:480px){nav .btn{display:none}.logo{font-size:17px}}
+@media(max-width:480px){nav .btn{padding:0 14px;font-size:14px}html:not(.no-ky) nav .btn{display:none}.logo{font-size:17px}}
 </style>
 <nav>
 <div class="wrap">
@@ -146,7 +148,7 @@ nav .btn{min-height:42px;padding:0 18px;font-size:15px;box-shadow:0 4px 0 var(--
 <div>
 <span class="tag"><span data-l="ru">Авторский курс Келечека Эржанова · 10–14 лет</span><span data-l="ky">Келечек Эржановдун автордук курсу · 10–14 жаш</span></span>
 <h1><span data-l="ru">Ваш ребёнок будет говорить <em>смело и красиво</em></span><span data-l="ky">Балаңыз <em>тайманбай, кооз</em> сүйлөйт</span></h1>
-<p class="lead"><span data-l="ru">Ораторское искусство для детей из любого уголка Кыргызстана. Занятия в Zoom — достаточно телефона и интернета.</span><span data-l="ky">Кыргызстандын кайсы бурчунда жашасаңыз да, балаңыз чечендикти үйдөн үйрөнөт. Сабак Zoom'до өтөт — телефон менен интернет болсо жетиштүү.</span></p>
+<p class="lead"><span data-l="ru">Ораторское искусство для детей из любого уголка Кыргызстана. Занятия в Zoom — достаточно телефона и интернета.</span><span data-l="ky">Кыргызстандын каалаган бурчунан балаңыз үйдөн туруп чечендикти үйрөнө алат. Сабак Zoom да өтөт — телефон менен интернет болсо жетиштүү.</span></p>
 <div class="chips">
 <span><b>12</b><small><span data-l="ru">уроков в месяц</span><span data-l="ky">сабак бир айда</span></small></span>
 <span><b>Zoom</b><small><span data-l="ru">онлайн из дома</span><span data-l="ky">үйдөн онлайн</span></small></span>
@@ -542,7 +544,7 @@ const wi=["books","speaker","target","mountain"];
 $("weeks").innerHTML = weeks.map((w,i) => `<div class="week"><img src="stk/${wi[i]}.webp" alt="" loading="lazy"><b>${both({ru:"Неделя "+(i+1),ky:(i+1)+"-жума"})}</b><h3>${both(w.h)}</h3><p>${both(w.p)}</p></div>`).join("");
 
 const inc = [
-{ru:"12 живых уроков в Zoom",ky:"Zoom'до 12 жандуу сабак"},
+{ru:"12 живых уроков в Zoom",ky:"Zoom да 12 жандуу сабак"},
 {ru:"Домашние задания с разбором учителя",ky:"Үй тапшырмаларын мугалим өзү текшерет"},
 {ru:"Можно заниматься с телефона, из дома",ky:"Үйдөн, телефон аркылуу окуса болот"},
 {ru:"Связь с учителем в WhatsApp",ky:"Мугалим менен WhatsApp аркылуу байланыш"}
