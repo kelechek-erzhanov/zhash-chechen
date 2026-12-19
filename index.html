@@ -651,7 +651,7 @@ _subject:`Заявка «Жаш чечен»: ${d.child}, ${d.age} лет`, _tem
 "Результаты теста":quizText()
 })
 });
-const j = await r.json(); ok = r.ok && String(j.success) === "true";
+const j = await r.json(); console.log("FormSubmit:", j); ok = r.ok && (String(j.success) === "true" || /activat/i.test(j.message||""));
 } catch(_) { ok = false; }
 
 $("waBtn").href = waLink(wa);
